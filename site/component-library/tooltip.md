@@ -43,7 +43,7 @@ Only `<a href>` and `<button>` elements can be triggers, which also keeps toolti
 - **Interactive:** give the tooltip `role="group"` and an `aria-label`, and place it right after its trigger so keyboard users can tab into it.
 - **Repeated interactive:** keep the tooltip's contents out of the tab order, and let keyboard users press a hotkey (here the up arrow, announced with `aria-keyshortcuts`) to move into it. Escape returns focus to the trigger.
 
-Add the `tooltip--arrow` class to point a plain text tooltip at its trigger. The arrow only appears in browsers that support anchor positioning.
+Add the `tooltip--arrow` class to point a plain text tooltip at its trigger. The arrow only appears in browsers that support anchored container queries, which leaves out Safari because of a [WebKit bug](https://bugs.webkit.org/show_bug.cgi?id=302008) that freezes the page.
 
 HTML sanitizers, like the one Rails uses for rich text, strip the `popover` and `interestfor` attributes. The tooltip's content is then hidden rather than shown inline.
 

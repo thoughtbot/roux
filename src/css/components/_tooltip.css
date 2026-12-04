@@ -47,8 +47,11 @@
   }
 }
 
-/* Optional arrow, pointing at the trigger on whichever side the tooltip opens. */
-@supports (position-anchor: auto) {
+/*
+ * Optional arrow, pointing at the trigger on whichever side the tooltip opens.
+ * Gated to skip Safari, which hangs on it: https://bugs.webkit.org/show_bug.cgi?id=302008
+ */
+@supports (container-type: anchored) {
   /* `.interest-source` is the polyfill's stand-in for the pseudo-class. */
   [interestfor]:is(:interest-source, .interest-source) {
     anchor-name: --tooltip-trigger;
