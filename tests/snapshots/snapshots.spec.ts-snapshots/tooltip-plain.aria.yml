@@ -9,3 +9,8 @@
     - link "3 days ago":
       - /url: "#create"
       - time: 3 days ago
+  - button "Edit"
+  - button "Delete"
+  - link "Home":
+    - /url: "#home"
+  - button "Help"

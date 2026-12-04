@@ -33,6 +33,119 @@ title: Plain Text Tooltip
     Tuesday, December 1, 2026 at 9:30 AM
   </span>
 </p>
+<!-- The tooltip repeats the button's label, so it's kept out of its description -->
+<div style="display: flex; gap: var(--space--x-small)">
+  <button
+    type="button"
+    class="button button--secondary"
+    aria-label="Edit"
+    aria-description=""
+    interestfor="tooltip-edit"
+  >
+    <svg
+      viewBox="0 0 18 18"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <path d="M12 2l4 4-9 9H3v-4z" />
+    </svg>
+  </button>
+  <span id="tooltip-edit" class="tooltip" popover="hint" aria-hidden="true">
+    Edit
+  </span>
+  <button
+    type="button"
+    class="button button--secondary"
+    aria-label="Delete"
+    aria-description=""
+    interestfor="tooltip-delete"
+  >
+    <svg
+      viewBox="0 0 18 18"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <path d="M2 4h14M7 4V2h4v2M4 4l1 12h8l1-12" />
+    </svg>
+  </button>
+  <span
+    id="tooltip-delete"
+    class="tooltip tooltip--arrow"
+    popover="hint"
+    aria-hidden="true"
+  >
+    Delete
+  </span>
+</div>
+<!-- `tooltip--right` and `tooltip--left` show the tooltip beside its trigger -->
+<div style="display: flex; justify-content: space-between">
+  <a
+    href="#home"
+    class="button button--secondary"
+    aria-label="Home"
+    aria-description=""
+    interestfor="tooltip-home"
+  >
+    <svg
+      viewBox="0 0 18 18"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <path d="M2 9l7-7 7 7M4 7v9h10V7" />
+    </svg>
+  </a>
+  <span
+    id="tooltip-home"
+    class="tooltip tooltip--right tooltip--arrow"
+    popover="hint"
+    aria-hidden="true"
+  >
+    Home
+  </span>
+
+  <div>
+    <button
+      type="button"
+      class="button button--secondary"
+      aria-label="Help"
+      aria-description=""
+      interestfor="tooltip-help"
+    >
+      <svg
+        viewBox="0 0 18 18"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <circle cx="9" cy="9" r="7" />
+        <path d="M7 7a2 2 0 1 1 2 2v1.5M9 13v.5" />
+      </svg>
+    </button>
+    <span
+      id="tooltip-help"
+      class="tooltip tooltip--left tooltip--arrow"
+      popover="hint"
+      aria-hidden="true"
+    >
+      Help
+    </span>
+  </div>
+</div>
 <!-- Adds `interestfor` to browsers that don't support it yet -->
 <script
   src="https://cdn.jsdelivr.net/npm/interestfor@1.0.14/src/interestfor.min.js"

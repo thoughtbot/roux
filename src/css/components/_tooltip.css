@@ -27,6 +27,11 @@
   padding: var(--space--base);
 }
 
+/* The polyfill reads `--interest-delay` directly. */
+[interestfor] {
+  interest-delay: var(--interest-delay);
+}
+
 /* Sanitizers like Rails' strip `popover`, which would leave the tooltip inline. */
 .tooltip:not([popover]) {
   display: none;
@@ -41,6 +46,20 @@
     position-try-fallbacks: flip-block;
   }
 
+  .tooltip--left,
+  .tooltip--right {
+    margin: 0 var(--tooltip-gap);
+    position-try-fallbacks: flip-inline;
+  }
+
+  .tooltip--left {
+    position-area: left;
+  }
+
+  .tooltip--right {
+    position-area: right;
+  }
+
   .tooltip--interactive {
     position-area: top span-right;
     position-try-fallbacks: flip-block, flip-inline;
@@ -53,7 +72,9 @@
  */
 @supports (container-type: anchored) {
   /* `.interest-source` is the polyfill's stand-in for the pseudo-class. */
-  [interestfor]:is(:interest-source, .interest-source) {
+  [interestfor]:is(:interest-source, .interest-source),
+  /* A toggletip sits right after its button. */
+  [popovertarget]:has(+ .tooltip:popover-open) {
     anchor-name: --tooltip-trigger;
   }
 
@@ -71,12 +92,15 @@
     background-color: var(--tooltip-background);
     content: "";
     height: var(--size);
+    /* The tooltip edge nearest the trigger, on whichever side it opens. */
+    left: calc(
+      clamp(anchor(--tooltip left), anchor(center), anchor(--tooltip right)) -
+        var(--size) / 2
+    );
     /* Fixed so `anchor()` can reach the trigger, which is outside the tooltip. */
-    left: calc(anchor(center) - var(--size) / 2);
     position: fixed;
     position-anchor: --tooltip-trigger;
     rotate: 45deg;
-    /* The tooltip edge nearest the trigger. */
     top: calc(
       clamp(anchor(--tooltip top), anchor(center), anchor(--tooltip bottom)) -
         var(--size) / 2
