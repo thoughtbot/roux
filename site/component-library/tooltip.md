@@ -55,10 +55,6 @@ HTML sanitizers, like the one Rails uses for rich text, strip the `popover` and 
 
 ### Interactive content
 
+When the tooltip is a one-off, keyboard users should be able to tab into it. When the tooltip is used repeatedly, it should not be part of the normal tab flow. Use a hotkey to allow keyboard users to navigate into it.
+
 ::preview{file="tooltip/interactive.html" id="example_interactive"}::
-
-### Repeated interactive content
-
-When the tooltip is used repeatedly, it should not be part of the normal tab flow. Use a hotkey to allow keyboard users to navigate into it.
-
-::preview{file="tooltip/repeated-interactive.html" id="example_repeated_interactive"}::
