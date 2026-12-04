@@ -1,0 +1,111 @@
+/* The `interestfor` invoker is the popover's implicit anchor. */
+.tooltip {
+  --tooltip-background: var(--color--primary-dark);
+  --tooltip-text: var(--color--text-inverse);
+  --tooltip-gap: var(--space--x-small);
+
+  background-color: var(--tooltip-background);
+  border: 0;
+  border-radius: var(--border-radius--small);
+  color: var(--tooltip-text);
+  font-size: var(--font-size--small);
+  line-height: var(--line-height--tight);
+  max-width: min(22rem, calc(100vw - var(--space--base)));
+  padding: var(--space--xx-small) var(--space--x-small);
+  /* A popover inherits from where it sits in the DOM, such as a table cell. */
+  text-align: start;
+}
+
+.tooltip--interactive {
+  --tooltip-background: var(--color--background-base);
+  --tooltip-text: var(--color--text);
+
+  border: var(--border--base);
+  border-radius: var(--border-radius--base);
+  font-size: var(--font-size--body);
+  line-height: var(--line-height--base);
+  padding: var(--space--base);
+}
+
+/* The polyfill reads `--interest-delay` directly. */
+[interestfor] {
+  interest-delay: var(--interest-delay);
+}
+
+/* Sanitizers like Rails' strip `popover`, which would leave the tooltip inline. */
+.tooltip:not([popover]) {
+  display: none;
+}
+
+/* Without anchor positioning the popover keeps its centered UA placement. */
+@supports (position-area: top) {
+  .tooltip {
+    inset: auto;
+    margin: var(--tooltip-gap) 0;
+    position-area: top;
+    position-try-fallbacks: flip-block;
+  }
+
+  .tooltip--left,
+  .tooltip--right {
+    margin: 0 var(--tooltip-gap);
+    position-try-fallbacks: flip-inline;
+  }
+
+  .tooltip--left {
+    position-area: left;
+  }
+
+  .tooltip--right {
+    position-area: right;
+  }
+
+  .tooltip--interactive {
+    position-area: top span-right;
+    position-try-fallbacks: flip-block, flip-inline;
+  }
+}
+
+/*
+ * Optional arrow, pointing at the trigger on whichever side the tooltip opens.
+ * Gated to skip Safari, which hangs on it: https://bugs.webkit.org/show_bug.cgi?id=302008
+ */
+@supports (container-type: anchored) {
+  /* `.interest-source` is the polyfill's stand-in for the pseudo-class. */
+  [interestfor]:is(:interest-source, .interest-source),
+  /* A toggletip sits right after its button. */
+  [popovertarget]:has(+ .tooltip:popover-open) {
+    anchor-name: --tooltip-trigger;
+  }
+
+  .tooltip--arrow {
+    --tooltip-arrow-size: var(--tooltip-gap);
+
+    anchor-name: --tooltip;
+    overflow: visible;
+    position-anchor: --tooltip-trigger;
+  }
+
+  .tooltip--arrow::before {
+    --size: calc(var(--tooltip-arrow-size) * sqrt(2));
+
+    background-color: var(--tooltip-background);
+    content: "";
+    height: var(--size);
+    /* The tooltip edge nearest the trigger, on whichever side it opens. */
+    left: calc(
+      clamp(anchor(--tooltip left), anchor(center), anchor(--tooltip right)) -
+        var(--size) / 2
+    );
+    /* Fixed so `anchor()` can reach the trigger, which is outside the tooltip. */
+    position: fixed;
+    position-anchor: --tooltip-trigger;
+    rotate: 45deg;
+    top: calc(
+      clamp(anchor(--tooltip top), anchor(center), anchor(--tooltip bottom)) -
+        var(--size) / 2
+    );
+    width: var(--size);
+    z-index: -1;
+  }
+}
