@@ -1,0 +1,25 @@
+---
+title: Interactive Tooltip
+---
+
+<p>
+  Assigned to
+  <a href="#profile" interestfor="tooltip-profile">Ada Lovelace</a>
+</p>
+<!-- Placed right after the link so keyboard users can tab into it -->
+<div
+  id="tooltip-profile"
+  class="tooltip tooltip--interactive"
+  popover="hint"
+  role="group"
+  aria-label="Ada Lovelace profile"
+>
+  <p><strong>Ada Lovelace</strong></p>
+  <p>Developer on the Analytical Engine team</p>
+  <a href="mailto:ada@example.com">ada@example.com</a>
+</div>
+<!-- Adds `interestfor` to browsers that don't support it yet -->
+<script
+  src="https://cdn.jsdelivr.net/npm/interestfor@1.0.14/src/interestfor.min.js"
+  async
+></script>

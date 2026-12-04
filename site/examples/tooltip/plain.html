@@ -1,0 +1,40 @@
+---
+title: Plain Text Tooltip
+---
+
+<p>
+  Last updated
+  <a
+    href="#update"
+    interestfor="tooltip-updated-at"
+    aria-describedby="tooltip-updated-at"
+  >
+    <time datetime="2026-12-04T14:45">2 hours ago</time>
+  </a>
+  <span id="tooltip-updated-at" class="tooltip" popover="hint" role="tooltip">
+    Friday, December 4, 2026 at 2:45 PM
+  </span>
+</p>
+<p>
+  Created
+  <a
+    href="#create"
+    interestfor="tooltip-created-at"
+    aria-describedby="tooltip-created-at"
+  >
+    <time datetime="2026-12-01T09:30">3 days ago</time>
+  </a>
+  <span
+    id="tooltip-created-at"
+    class="tooltip tooltip--arrow"
+    popover="hint"
+    role="tooltip"
+  >
+    Tuesday, December 1, 2026 at 9:30 AM
+  </span>
+</p>
+<!-- Adds `interestfor` to browsers that don't support it yet -->
+<script
+  src="https://cdn.jsdelivr.net/npm/interestfor@1.0.14/src/interestfor.min.js"
+  async
+></script>

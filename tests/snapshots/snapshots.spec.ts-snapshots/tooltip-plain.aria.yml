@@ -1,0 +1,11 @@
+- main "Plain Text Tooltip":
+  - paragraph:
+    - text: Last updated
+    - link "2 hours ago":
+      - /url: "#update"
+      - time: 2 hours ago
+  - paragraph:
+    - text: Created
+    - link "3 days ago":
+      - /url: "#create"
+      - time: 3 days ago
