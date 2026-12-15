@@ -30,6 +30,7 @@
 @import "components/_page-nav.css" layer(components);
 @import "components/_pagination.css" layer(components);
 @import "components/_search.css" layer(components);
+@import "components/_tooltip.css" layer(components);
 
 /* Utilities */
 @import "utilities/_hide-visually.css" layer(utilities);

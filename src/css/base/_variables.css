@@ -131,6 +131,10 @@
   --transition-duration--base: 0.2s;
   --transition-timing--base: ease-in-out;
 
+  /* Interest invokers (show and hide delay) */
+
+  --interest-delay: 0.2s 0.2s;
+
   /* Z-index */
 
   --z-index--basement: -999999;

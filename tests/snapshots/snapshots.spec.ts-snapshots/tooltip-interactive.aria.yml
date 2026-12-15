@@ -1,0 +1,18 @@
+- main "Interactive Tooltips":
+  - paragraph:
+    - text: Assigned to
+    - link "Ada Lovelace":
+      - /url: "#profile"
+  - text: Liked by
+  - link "Ada Lovelace":
+    - /url: "#ada"
+  - text: ","
+  - link "Grace Hopper":
+    - /url: "#grace"
+  - text: ","
+  - link "Katherine Johnson":
+    - /url: "#katherine"
+  - text: ", and"
+  - link "Margaret Hamilton":
+    - /url: "#margaret"
+  - text: .

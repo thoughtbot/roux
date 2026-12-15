@@ -1,0 +1,35 @@
+---
+title: Toggletip
+---
+
+<p style="align-items: center; display: flex; gap: var(--space--x-small)">
+  Utilization: 82%
+  <button
+    type="button"
+    class="button button--secondary"
+    aria-label="About utilization"
+    popovertarget="toggletip-utilization"
+  >
+    <svg
+      viewBox="0 0 18 18"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <circle cx="9" cy="9" r="7" />
+      <path d="M9 8v5M9 5v.5" />
+    </svg>
+  </button>
+  <!-- Placed right after the button so screen readers reach it next -->
+  <span
+    id="toggletip-utilization"
+    class="tooltip tooltip--arrow"
+    popover
+    role="note"
+  >
+    Billable hours divided by available hours over the last 4 weeks.
+  </span>
+</p>
